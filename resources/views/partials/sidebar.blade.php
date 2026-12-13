@@ -15,8 +15,8 @@
         {{-- Officers (gate: manage-ssg) --}}
         @can('manage-ssg')
             <a href="{{ route('officer.students.index') }}" class="{{ str_starts_with(request()->url(), route('officer.students.index')) ? 'active' : '' }}">Manage Students</a>
-            <a href="{{ route('events.index') }}" class="{{ str_starts_with(request()->url(), route('events.index')) ? 'active' : '' }}">Manage Events</a>
-            <a href="{{ route('events.index') }}" class="{{ str_starts_with(request()->url(), route('events.index')) ? 'active' : '' }}">Manage Fines</a>
+            <a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*', 'officer.events.*', 'attendance.*') ? 'active' : '' }}">Manage Events</a>
+            <a href="{{ route('events.index') }}" class="{{ request()->routeIs('penalties.*') ? 'active' : '' }}">Manage Fines</a>
             <a href="{{ route('announcements.index') }}" class="{{ str_starts_with(request()->url(), route('announcements.index')) ? 'active' : '' }}">Announcements</a>
         @endcan
 
